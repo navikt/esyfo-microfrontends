@@ -6,7 +6,7 @@
       "!**/nais",
       "!**/.github/instructions",
       "!**/.github/aw",
-      "!**/.github/workflows/dependabot-copilot-fix.*"
+      "!**/.github/workflows/dependenator.*"
     ]
   },
   "vcs": {

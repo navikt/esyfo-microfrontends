@@ -1,0 +1,12 @@
+{
+  "nightly": true,
+  "automerge": "preview",
+  "allowNais": false,
+  "java": "25",
+  "gradleDirectory": "",
+  "command": "pnpm run lint && pnpm run check && pnpm run test && pnpm run build:aktivitetskrav-microfrontend && pnpm run build:dialogmote-microfrontend && pnpm run build:meroppfolging-microfrontend",
+  "network": [],
+  "instructions": "- Bruk avhengighetene som workflowen installerte i `node_modules`. Hvis\n  installasjonen ble hoppet over eller feilet, oppgi hvilke kontroller du\n  ikke kunne kjøre. Ikke kjør `pnpm install`.\n- Kjør `pnpm run lint`, `pnpm run check` og `pnpm run test`, og bygg de\n  berørte mikrofrontendene med `pnpm run build:<navn>-microfrontend`.",
+  "profile": "pnpm",
+  "ref": "2e0379d45fe7abc2631ce7da1ac1d6171803b7d1"
+}
