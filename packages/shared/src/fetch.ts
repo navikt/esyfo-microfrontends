@@ -29,11 +29,7 @@ const validUpstreamStatus = (status: number): number | undefined =>
     : undefined;
 
 type SafeExceptionType =
-  | "SyntaxError"
-  | "TypeError"
-  | "RangeError"
-  | "Error"
-  | "NonErrorThrown";
+  "SyntaxError" | "TypeError" | "RangeError" | "Error" | "NonErrorThrown";
 
 const safeExceptionType = (error: unknown): SafeExceptionType => {
   if (error instanceof SyntaxError) return "SyntaxError";
