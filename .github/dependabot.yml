@@ -12,7 +12,7 @@ updates:
     registries: "*"
     schedule:
       interval: "weekly"
-      time: "06:00"
+      time: "00:49"
       timezone: Europe/Oslo
     open-pull-requests-limit: 10
     groups:
@@ -59,7 +59,7 @@ updates:
       - ".github/workflows/dependenator-automerge.yaml"
     schedule:
       interval: "weekly"
-      time: "06:00"
+      time: "00:49"
       timezone: Europe/Oslo
     open-pull-requests-limit: 10
     # Major upgrades of pnpm/action-setup must be coordinated with pnpm toolchain/config changes.
