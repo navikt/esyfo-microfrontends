@@ -1,5 +1,6 @@
 export const HeadingContent = {
   dialogmote: "Dialogmøte med Nav",
+  innkalt: "Du er innkalt til dialogmøte",
 } as const;
 
 export const BodyContent = {
@@ -13,4 +14,5 @@ export const TagContent = {
   onskerAvlyse: "Du ønsker å avlyse",
   onskerEndre: "Du ønsker å endre tid eller sted",
   ikkeSvart: "Du har ikke svart",
+  giBeskjed: "Gi beskjed om tid og sted passer",
 } as const;

@@ -24,10 +24,17 @@ const getTag = (
       };
     default:
       return {
-        text: TagContent.ikkeSvart,
-        variant: "warning-moderate",
+        text: TagContent.giBeskjed,
+        variant: "info-moderate",
       };
   }
+};
+
+const formatMotetidspunkt = (tid: string): string => {
+  const klokkeslett = new Date(tid)
+    .toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })
+    .replace(":", ".");
+  return `${getLongDateFormat(tid)} kl. ${klokkeslett}`;
 };
 
 const getBodyText = (brev: BrevDto, attending: SvarTypeDto | null): string => {
@@ -36,17 +43,17 @@ const getBodyText = (brev: BrevDto, attending: SvarTypeDto | null): string => {
     if (brev.brevType === "ENDRET") return BodyContent.motetEndret;
   }
 
-  return getLongDateFormat(brev.tid);
+  return formatMotetidspunkt(brev.tid);
 };
 
 export const resolvePanel = (brev: BrevDto, href: string): MainPanelProps => {
   const attending = brev.svar?.svarType ?? null;
 
   return {
-    headingText: HeadingContent.dialogmote,
+    headingText: HeadingContent.innkalt,
     bodyText: getBodyText(brev, attending),
     href: `${href}/moteinnkalling`,
-    alertStyle: attending ? "success" : "warning",
+    alertStyle: attending ? "success" : "info",
     panelId: "dialogmote-panel",
     tag: getTag(attending),
   };
