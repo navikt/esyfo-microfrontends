@@ -30,20 +30,13 @@ const getTag = (
   }
 };
 
-const formatMotetidspunkt = (tid: string): string => {
-  const klokkeslett = new Date(tid)
-    .toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })
-    .replace(":", ".");
-  return `${getLongDateFormat(tid)} kl. ${klokkeslett}`;
-};
-
 const getBodyText = (brev: BrevDto, attending: SvarTypeDto | null): string => {
   if (attending !== "KOMMER") {
     if (brev.brevType === "NYTT_TID_STED") return BodyContent.motetFlyttet;
     if (brev.brevType === "ENDRET") return BodyContent.motetEndret;
   }
 
-  return formatMotetidspunkt(brev.tid);
+  return getLongDateFormat(brev.tid, { medKlokkeslett: true });
 };
 
 export const resolvePanel = (brev: BrevDto, href: string): MainPanelProps => {

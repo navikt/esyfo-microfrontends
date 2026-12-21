@@ -23,6 +23,12 @@ describe("dateUtils", () => {
     it("formats an ISO string as a long nb-NO date", () => {
       expect(getLongDateFormat("2024-01-15T10:00:00.000Z")).toContain("januar");
     });
+
+    it("adds the time when medKlokkeslett is set", () => {
+      expect(
+        getLongDateFormat("2024-06-10T12:30:00", { medKlokkeslett: true }),
+      ).toBe("10. juni 2024 kl. 12.30");
+    });
   });
 
   describe("getShortDateFormat", () => {
