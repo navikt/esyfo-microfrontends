@@ -1,6 +1,13 @@
 const MILLISEKUNDER_PER_DAG = 86400000;
 
-export const getLongDateFormat = (date: string | number | Date) => {
+interface LongDateFormatOptions {
+  medKlokkeslett?: boolean;
+}
+
+export const getLongDateFormat = (
+  date: string | number | Date,
+  { medKlokkeslett = false }: LongDateFormatOptions = {},
+) => {
   const dateObject = new Date(date);
 
   const options: Intl.DateTimeFormatOptions = {
@@ -8,7 +15,14 @@ export const getLongDateFormat = (date: string | number | Date) => {
     month: "long",
     day: "numeric",
   };
-  return dateObject.toLocaleDateString("nb-NO", options);
+  const dato = dateObject.toLocaleDateString("nb-NO", options);
+
+  if (!medKlokkeslett) return dato;
+
+  const klokkeslett = dateObject
+    .toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })
+    .replace(":", ".");
+  return `${dato} kl. ${klokkeslett}`;
 };
 
 export const getShortDateFormat = (date: string | number | Date) => {

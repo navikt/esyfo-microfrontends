@@ -1,4 +1,3 @@
-import { getLongDateFormat } from "@esyfo/shared/dateUtils";
 import type { BrevDto, SvarTypeDto } from "@schema/brevSchema";
 import { describe, expect, it } from "vitest";
 import { resolvePanel } from "./panelResolver";
@@ -37,22 +36,25 @@ describe("resolvePanel", () => {
 
   const expectCommonPanelFields = (
     panel: ReturnType<typeof resolvePanel>,
-    expectedAlertStyle: "warning" | "success" = "warning",
+    expectedAlertStyle: "info" | "success" = "info",
   ) => {
     expect(panel.panelId).toBe("dialogmote-panel");
     expect(panel.alertStyle).toBe(expectedAlertStyle);
-    expect(panel.headingText).toBe("Dialogmøte med Nav");
+    expect(panel.headingText).toBe("Du er innkalt til dialogmøte");
     expect(panel.href).toBe(`${expectedHref}/moteinnkalling`);
   };
 
-  it("shows warning when user is innkalt to dialogmøte but has not responded", () => {
-    const panel = resolvePanel(createBrev(), expectedHref);
+  it("asks the user to respond when innkalt to dialogmøte but has not responded", () => {
+    const panel = resolvePanel(
+      createBrev({ tid: "2024-02-01T10:00:00" }),
+      expectedHref,
+    );
 
     expectCommonPanelFields(panel);
-    expect(panel.bodyText).toBe(getLongDateFormat("2024-02-01T10:00:00.000Z"));
+    expect(panel.bodyText).toBe("1. februar 2024 kl. 10.00");
     expect(panel.tag).toEqual({
-      text: "Du har ikke svart",
-      variant: "warning-moderate",
+      text: "Gi beskjed om tid og sted passer",
+      variant: "info-moderate",
     });
   });
 
@@ -71,7 +73,7 @@ describe("resolvePanel", () => {
     },
   );
 
-  it("shows warning when dialogmøte is rescheduled but user has not responded", () => {
+  it("asks the user to respond when dialogmøte is rescheduled but user has not responded", () => {
     const panel = resolvePanel(
       createBrev({
         brevType: "NYTT_TID_STED",
@@ -82,13 +84,13 @@ describe("resolvePanel", () => {
     expectCommonPanelFields(panel);
     expect(panel.bodyText).toBe("Møtet med Nav er flyttet");
     expect(panel.tag).toEqual({
-      text: "Du har ikke svart",
-      variant: "warning-moderate",
+      text: "Gi beskjed om tid og sted passer",
+      variant: "info-moderate",
     });
   });
 
   it("shows meeting date when dialogmøte is rescheduled and user has accepted", () => {
-    const tid = "2024-02-01T10:00:00.000Z";
+    const tid = "2024-02-01T10:00:00";
     const panel = resolvePanel(
       createBrev({
         brevType: "NYTT_TID_STED",
@@ -99,14 +101,14 @@ describe("resolvePanel", () => {
     );
 
     expectCommonPanelFields(panel, "success");
-    expect(panel.bodyText).toBe(getLongDateFormat(tid));
+    expect(panel.bodyText).toBe("1. februar 2024 kl. 10.00");
     expect(panel.tag).toEqual({
       text: "Du har takket ja",
       variant: "success-moderate",
     });
   });
 
-  it("shows warning when dialogmøte is endret but user has not responded", () => {
+  it("asks the user to respond when dialogmøte is endret but user has not responded", () => {
     const panel = resolvePanel(
       createBrev({
         brevType: "ENDRET",
@@ -117,13 +119,13 @@ describe("resolvePanel", () => {
     expectCommonPanelFields(panel);
     expect(panel.bodyText).toBe("Møtet med Nav er endret");
     expect(panel.tag).toEqual({
-      text: "Du har ikke svart",
-      variant: "warning-moderate",
+      text: "Gi beskjed om tid og sted passer",
+      variant: "info-moderate",
     });
   });
 
   it("shows meeting date when dialogmøte is endret and user has accepted", () => {
-    const tid = "2024-02-01T10:00:00.000Z";
+    const tid = "2024-02-01T10:00:00";
     const panel = resolvePanel(
       createBrev({
         brevType: "ENDRET",
@@ -134,15 +136,15 @@ describe("resolvePanel", () => {
     );
 
     expectCommonPanelFields(panel, "success");
-    expect(panel.bodyText).toBe(getLongDateFormat(tid));
+    expect(panel.bodyText).toBe("1. februar 2024 kl. 10.00");
     expect(panel.tag).toEqual({
       text: "Du har takket ja",
       variant: "success-moderate",
     });
   });
 
-  it("formats dialogmøte time from the invitation letter", () => {
-    const tid = "2024-06-10T12:00:00.000Z";
+  it("shows the date and time of the meeting from the invitation letter", () => {
+    const tid = "2024-06-10T12:30:00";
     const panel = resolvePanel(
       createBrev({
         tid,
@@ -151,7 +153,6 @@ describe("resolvePanel", () => {
     );
 
     expectCommonPanelFields(panel);
-    expect(panel.bodyText).toBe(getLongDateFormat(tid));
-    expect(panel.bodyText).toContain("2024");
+    expect(panel.bodyText).toBe("10. juni 2024 kl. 12.30");
   });
 });
